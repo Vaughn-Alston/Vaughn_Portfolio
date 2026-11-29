@@ -1,5 +1,16 @@
 import Image from "next/image";
-import type { Technology } from "@/app/content/proof";
+import { technologies, type Technology } from "@/app/content/proof";
+
+const technologyByName = new Map(technologies.map((technology) => [technology.name, technology]));
+
+export function SkillIcon({ name }: { name: string }) {
+  const technology = technologyByName.get(name);
+
+  return technology
+    ? <TechIcon technology={technology} />
+    : <span className="technology-label">{name}</span>;
+}
+
 //TODO for the tech-ICON file  I want to rename this to be SkillsButtonsBox for readablity
 export default function TechIcon({ technology }: { technology: Technology }) {
 
