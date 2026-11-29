@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import LiveClock from "@/app/components/live-clock";
 import LocalTime from "@/app/components/local-time";
 import { site } from "@/app/content/site";
+import ProjectGrid from "@/app/components/project-grid";
+import { thatBit } from "@/app/Project_Experience/projects";
 
 export default function WorkExperiencePage() {
   return (
@@ -95,9 +97,12 @@ export default function WorkExperiencePage() {
           </a>
         </header>
 
-        <div className="experience-blank">
-          <p>Hello world</p>
-        </div>
+        <section className="projects" aria-labelledby="project-experience-title">
+          <div className="section-title-row">
+            <h2 id="project-experience-title">Project Experience</h2>
+          </div>
+          <ProjectGrid projects={[thatBit]} />
+        </section>
       </section>
     </main>
   );

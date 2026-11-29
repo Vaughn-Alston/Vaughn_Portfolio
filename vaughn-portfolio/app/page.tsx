@@ -3,9 +3,15 @@ import { Suspense } from "react";
 import LiveClock from "@/app/components/live-clock";
 import LocalTime from "@/app/components/local-time";
 import ProjectGrid from "@/app/components/project-grid";
-import TechIcon from "@/app/components/tech-icon";
+import { SkillIcon } from "@/app/components/tech-icon";
 import { technologies } from "@/app/content/proof";
 import { site } from "@/app/content/site";
+import projects, { getProjectSkillNames } from "@/app/Project_Experience/projects";
+
+const skillNames = [...new Set([
+  ...technologies.map(({ name }) => name),
+  ...projects.flatMap(getProjectSkillNames),
+])];
 
 export default function Home() {
   return (
@@ -83,8 +89,8 @@ export default function Home() {
           <h3 className="skills-title">Skills</h3>
           <div className="skills-frame">
             <div className="technology-container">
-              {technologies.map((technology) => (
-                <TechIcon key={technology.name} technology={technology} />
+              {skillNames.map((name) => (
+                <SkillIcon key={name} name={name} />
               ))}
             </div>
           </div>

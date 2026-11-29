@@ -1,23 +1,14 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-import projects from "@/app/Project_Experience/projects.json";
+import { SkillIcon } from "@/app/components/tech-icon";
+import allProjects, { getProjectSkillNames, type Project, type ProjectLink } from "@/app/Project_Experience/projects";
 
-type ProjectLink = "demo" | "github" | "architecture" | "devpost";
-type Project = {
-  id: number;
-  name: string;
-  description: string;
-  image: string | string[] | null;
-  imageAlt: string;
-  stack: string[];
-  links: Record<ProjectLink, string | null>;
-};
+// ----- Project links -----
 
 const linkLabels: Record<ProjectLink, { label: string; icon: string }> = {
   demo: { label: "Live Demo", icon: "↗" },
   github: { label: "GitHub", icon: "⌘" },
+  figma: { label: "Figma Design", icon: "↗" },
+  canva: { label: "Canva Dashboard", icon: "↗" },
   architecture: { label: "Architecture", icon: "◇" },
   devpost: { label: "Dev Post", icon: "↗" },
 };
@@ -31,47 +22,129 @@ export function ProjectTag({ href, label, icon }: { href: string; label: string;
   );
 }
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const primaryLink = project.links.demo ?? project.links.github ?? project.links.devpost;
-  const images = Array.isArray(project.image) ? project.image : project.image ? [project.image] : [];
-  const [imageIndex, setImageIndex] = useState(0);
+// ----- Project metadata -----
+
+const projectDateFormat = new Intl.DateTimeFormat("en-US", {
+  month: "numeric",
+  day: "numeric",
+  year: "2-digit",
+  timeZone: "UTC",
+});
+
+// ----- Video demo cards -----
+
+function ProjectVideoDemos({ demos, projectName }: {
+  demos: NonNullable<Project["videoDemos"]>;
+  projectName: string;
+}) {
+  return (
+    <section className="project-demos" aria-label={`${projectName} video demos`}>
+      <h4>Video demos</h4>
+      <ul className="project-demo-list" role="list">
+        {demos.map(({ title, href, description, preview }) => (
+          <li key={href}>
+            <a className="project-demo-card" href={href} target="_blank" rel="noreferrer">
+              {preview && (
+                <Image
+                  className="project-demo-image"
+                  src={preview.src}
+                  width={preview.width}
+                  height={preview.height}
+                  alt=""
+                  unoptimized
+                />
+              )}
+              <div className="project-demo-copy">
+                <h5>
+                  {title} <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </h5>
+                <p>{description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// ----- Shared project card -----
+
+export function ProjectCard({ project }: { project: Project }) {
+  const { name, description, media, links, dates, videoDemos } = project;
+  const primaryLink = links.demo ?? links.github ?? links.devpost;
+  const projectSkills = getProjectSkillNames(project);
 
   return (
     <article className="project-card">
-      <div className="project-image">
-        {images.length > 0 && (images[imageIndex].endsWith(".mp4") ? (
-          <video src={images[imageIndex]} aria-label={project.imageAlt} autoPlay loop muted playsInline preload="metadata" />
-        ) : (
-          <Image alt={project.imageAlt} fill loading="lazy" sizes="(max-width: 800px) 100vw, 25vw" src={images[imageIndex]} />
-        ))}
-        <span className="project-image-index">0{index + 1}</span>
-        {images.length > 1 && <div className="project-image-controls" aria-label={`${project.name} screenshots`}>
-          <button type="button" aria-label="Previous image" onClick={() => setImageIndex((current) => (current - 1 + images.length) % images.length)}>‹</button>
-          <span>{imageIndex + 1} / {images.length}</span>
-          <button type="button" aria-label="Next image" onClick={() => setImageIndex((current) => (current + 1) % images.length)}>›</button>
-        </div>}
-      </div>
+      {media?.length ? (
+        <div className="project-gallery">
+          {media.map(({ src, alt, width, height }) => (
+            <div className="project-image" key={src}>
+              {src.endsWith(".mp4") ? (
+                <video
+                  src={src}
+                  aria-label={alt}
+                  width={width}
+                  height={height}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  preload="metadata"
+                />
+              ) : (
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={width}
+                  height={height}
+                  sizes="(max-width: 767px) calc(100vw - 40px), 70vw"
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      ) : null}
       <div className="project-details">
         <h3>
-          {primaryLink ? <a href={primaryLink} target="_blank" rel="noreferrer">{project.name}<span aria-hidden="true"> ↗</span></a> : project.name}
+          {primaryLink ? <a href={primaryLink} target="_blank" rel="noreferrer">{name}<span aria-hidden="true"> ↗</span></a> : name}
         </h3>
-        <p>{project.description}</p>
-        <div className="project-stack" aria-label="Project technologies">{project.stack.join(" · ")}</div>
+        {dates && (
+          <div className="project-dates">
+            <time dateTime={dates.start}>{projectDateFormat.format(new Date(dates.start))}</time>
+            {" - "}
+            {dates.end ? <time dateTime={dates.end}>{projectDateFormat.format(new Date(dates.end))}</time> : "present"}
+          </div>
+        )}
+        {description && <p>{description}</p>}
         <div className="project-tags">
           {(Object.keys(linkLabels) as ProjectLink[]).map((key) => {
-            const href = project.links[key];
+            const href = links[key];
             return href ? <ProjectTag key={key} href={href} {...linkLabels[key]} /> : null;
           })}
         </div>
+        {projectSkills.length > 0 && (
+          <ul className="project-stack" role="list" aria-label="Project skills and technologies">
+            {projectSkills.map((name) => (
+              <li key={name}><SkillIcon name={name} /></li>
+            ))}
+          </ul>
+        )}
       </div>
+      {videoDemos?.length ? <ProjectVideoDemos demos={videoDemos} projectName={name} /> : null}
     </article>
   );
 }
 
-export default function ProjectGrid() {
+// ----- Project list -----
+
+export default function ProjectGrid({ projects = allProjects }: { projects?: readonly Project[] }) {
   return (
     <div className="project-grid" tabIndex={0} aria-label="Selected projects">
-      {(projects as Project[]).map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
+      {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
     </div>
   );
 }
