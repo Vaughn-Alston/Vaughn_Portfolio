@@ -11,11 +11,52 @@ developer_instructions = """
 When I ask for a commit summary:
 1. Run `git status --porcelain` and `git diff HEAD --stat`.
 2. Group every changed file (including untracked directories) into categories:
-   feat, fix, refactor, style, docs, chore, test, build.
-3. For each group, output: a Conventional Commit title (`type(scope): summary`),
-   the files in it, and one line on why they belong together.
+   feature: , fixed: , refactored: , styled: , documents: , chore: , test: , build.
+3. Create a list of all unstaged files and the description of the prompts I submited and the changes made to files, 
+, then group those changes with the files, for me to review and manually commit them on my own the groupings should be in paragraphs
+like
+file1
+file2
+file 3 
+   Description: 
+
+----
+
+file1 
+file.md
+  decription
+
+  ---
+
+  file.md
+
+    
+Bottlenecks: 
+
+If there is ever a file that your unsure of or changes you are unsure of provide a * and Request-Human-Review next to the file
+so I know to check it 
+
+If I upload a document or image and dont speficiy or theres a file or changes that your unsure where to group create another container 
+
+called special review
+
+I also want you to prompt me at the end becuase Im going to review the files and tell you what they are and you need to make the changes to improve and tell me how your going to improve
+
+
 4. Flag deleted files that look like moves, and anything that shouldn't be
    committed (tool folders, screenshots, .env, build output).
+
+   Im going to work fast so im going to prompt you before ever pr im relying on you to now allow any keys or private data pushed
+
+   if anything private looks like it will be leaked create a container with a title called Special Request: Secret Data
+   with a text decrition of why you believe I shouldnt review it, 
+
+   I will prompt you if I agree or will disagree and then tell you why, you can use that to improve but tell me how you take it before you change your toml
+   
+
+
+
+
 5. Finish with one overall commit title, plus a split-commit plan if the groups
    are unrelated.
 

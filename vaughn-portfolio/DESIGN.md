@@ -105,6 +105,14 @@ will be information about me,
 - Single skills frame populated from typed technology data.
 - Project collection with images, descriptions, stack labels, optional external links, and optional screenshot carousel controls.
 
+#### Skills marquee motion
+
+- The displayed skill names are derived from the typed project collection through `getProjectSkillNames`; the marquee does not maintain a second skill-name list.
+- A single CSS-animated track contains two identical intrinsic-width groups. Matching half-gap padding on each group keeps the final-to-first seam equal to every internal gap, while translating the two-group track by exactly 50% lands on the duplicate group without a visible jump.
+- Continuous motion uses only a compositor-friendly `transform`. There are no animation timers, animation-frame callbacks, or repeated layout reads, which keeps CPU and main-thread work stable during long browser sessions.
+- The duplicate group is hidden from assistive technology. The marquee pauses on devices with hover and a fine pointer.
+- `prefers-reduced-motion` removes the animation and `will-change`, hides the redundant group and motion control, and wraps the complete primary skill list as static content.
+
 ### Work experience
 
 - Reuses the visual shell, profile information, clock, social links, and contact action.

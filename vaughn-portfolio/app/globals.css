@@ -22,6 +22,8 @@
   --accent: #4f82ff;
   --accent-rgb: 79 130 255;
   --boarder_color: #4f82ff;
+  /* Purple backdrop for the sticky header after 50px of scrolling. */
+  --panel-header-background: rgba(46, 16, 101, 0.8);
 }
 
 * { box-sizing: border-box; }
@@ -138,7 +140,26 @@ h1, h2, h3, p { margin-top: 0; }
   padding: 0 clamp(30px, 4.5vw, 76px) clamp(26px, 3vh, 42px);
   background: #000000;
 }
-.panel-header { position: sticky; z-index: 5; top: 0; height: 68px; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid var(--line); background: rgb(0 0 0 / 0.9); color: var(--text-secondary); font-size: 0.72rem; backdrop-filter: blur(16px); }
+.panel-header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  backdrop-filter: blur(0);
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+.panel-header[data-scrolled="true"] {
+  background-color: var(--panel-header-background);
+  backdrop-filter: blur(16px);
+}
+.work-panel section[id] { scroll-margin-top: 84px; }
 .panel-header a:hover { color: var(--accent); }
 .panel-contact { margin-left: auto; color: #ffffff; font-size: 25.5px; line-height: 1; }
 .panel-contact span { margin-left: 9px; color: var(--accent); }
@@ -146,29 +167,56 @@ h1, h2, h3, p { margin-top: 0; }
 .section-kicker { grid-column: 1 / -1; margin-bottom: -22px; color: #ffffff; font-size: calc(0.62rem + 2px); font-weight: 750; letter-spacing: 0.16em; text-shadow: 0 0 14px rgb(255 255 255 / 0.42), 0 0 28px rgb(255 255 255 / 0.16); }
 .mission h2 { margin: 0; font-size: clamp(2.8rem, 5.3vw, 6rem); font-weight: 560; line-height: 0.9; letter-spacing: -0.075em; text-shadow: 0 0 24px rgb(255 255 255 / 0.13); }
 .mission h2 span { color: var(--accent); text-shadow: 0 0 32px rgb(var(--accent-rgb) / 0.3); }
-.mission-copy { max-width: 360px; margin: 0; color: #ffffff; font-size: clamp(calc(0.75rem + 7px), calc(1vw + 7px), calc(0.9rem + 7px)); font-weight: 700; line-height: 1.7; text-shadow: 0 0 10px rgb(255 255 255 / 0.18); }
+.mission-copy { max-width: 360px; color: #ffffff; font-size: clamp(0.95rem, 1.4vw, 1.2rem); font-weight: 700; line-height: 1.5; text-shadow: 0 0 10px rgb(255 255 255 / 0.18); }
+.mission-copy p { margin: 0; }
+.mission-copy .mission-detail { margin-top: 0.65rem; color: var(--text-secondary); font-size: 0.875rem; font-weight: 400; }
 .expertise { padding-bottom: clamp(20px, 3vh, 34px); }
-.skills-title { margin: 0 0 10px; color: #fff; font-size: 1.2rem; font-weight: 700; text-shadow: 0 0 10px rgb(255 255 255 / 0.18); }
+.skills-title { margin: 0; color: #fff; font-size: 1.2rem; font-weight: 700; text-shadow: 0 0 10px rgb(255 255 255 / 0.18); }
 .section-title-row { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 14px; }
 .section-title-row h3 { margin: 0; font-size: 1rem; font-weight: 570; letter-spacing: -0.02em; text-shadow: 0 0 12px rgb(255 255 255 / 0.1); }
 .section-title-row > span,
 .section-title-row div > span { color: var(--accent); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; }
 
-/* Here I added a section that will hold the skill buttons */
-.skills-frame {
+/* ----- Skills marquee ----- */
+.skills-marquee {
+  --skills-marquee-gap: 2rem;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgb(13 17 24 / 0.55);
 }
-/* this sill hold all the skills */
-.technology-container {
+.skills-marquee-track {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 12px;
+  width: max-content;
+  animation: skills-marquee-scroll 50s linear infinite;
+  will-change: transform;
 }
+.skills-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--skills-marquee-gap);
+  width: max-content;
+  margin: 0;
+  /* Include half a gap on either end so the spacing matches at the seam. */
+  padding: 4px calc(var(--skills-marquee-gap) / 2);
+  list-style: none;
+  white-space: nowrap;
+}
+.skills-marquee-group li { flex: 0 0 auto; }
+
+@media (hover: hover) and (pointer: fine) {
+  .skills-marquee:hover .skills-marquee-track {
+    animation-play-state: paused;
+    will-change: auto;
+  }
+}
+
+@keyframes skills-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  /* The track contains exactly two intrinsically equal groups. */
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
 /* this will be the size of the image inside the skill */
 .technology-image {
   display: block;
@@ -273,6 +321,7 @@ h1, h2, h3, p { margin-top: 0; }
 @media (min-width: 1440px) {
   .portfolio-shell { grid-template-columns: 430px minmax(0, 1fr); }
   .work-panel { padding-inline: clamp(64px, 5vw, 88px); }
+  .skills-marquee { --skills-marquee-gap: 2.25rem; }
 }
 
 /* Laptop: 1024px–1439px */
@@ -281,6 +330,7 @@ h1, h2, h3, p { margin-top: 0; }
   .profile-rail { padding-inline: 30px; }
   .work-panel { padding-inline: clamp(28px, 3.5vw, 52px); }
   .mission h2 { font-size: clamp(3.2rem, 5vw, 5rem); }
+  .skills-marquee { --skills-marquee-gap: 1.75rem; }
 }
 
 /* Tablet: 768px–1023px */
@@ -293,6 +343,7 @@ h1, h2, h3, p { margin-top: 0; }
   .mission { grid-template-columns: 1fr; gap: 20px; }
   .section-kicker { margin-bottom: -7px; }
   .mission h2 { font-size: clamp(3rem, 7vw, 4.5rem); }
+  .skills-marquee { --skills-marquee-gap: 1.5rem; }
 }
 
 /* Phone: under 768px */
@@ -305,13 +356,13 @@ h1, h2, h3, p { margin-top: 0; }
   .clock-card, .email-link, .social-links { max-width: 430px; margin-inline: auto; }
   .email-link { margin-top: 0; }
   .work-panel { height: auto; min-height: 100svh; overflow: visible; padding: 0 20px 40px; }
-  .panel-header { position: sticky; z-index: 5; top: 0; background: rgb(0 0 0 / 0.92); backdrop-filter: blur(15px); }
   .panel-contact { font-size: 20px; }
   .mission { grid-template-columns: 1fr; gap: 22px; padding-block: 52px 42px; }
   .section-kicker { margin-bottom: -8px; }
   .mission h2 { font-size: clamp(3.4rem, 16vw, 5.5rem); }
   .mission-copy { max-width: 500px; }
   .projects { margin-top: 28px; padding-top: 32px; }
+  .skills-marquee { --skills-marquee-gap: 1.25rem; }
 }
 
 /* Compact phone: under 480px */
@@ -319,9 +370,22 @@ h1, h2, h3, p { margin-top: 0; }
   .panel-header { gap: 15px; }
   .panel-contact { font-size: 0; }
   .panel-contact span { margin: 0; font-size: 1rem; }
+  .skills-marquee { --skills-marquee-gap: 1rem; }
+  .technology-image { height: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .skills-marquee-group[aria-hidden="true"] { display: none; }
+  .skills-marquee-track { width: 100%; animation: none; will-change: auto; }
+  .skills-marquee-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: 8px;
+    padding: 4px 0;
+    white-space: normal;
+  }
+  .skills-marquee-group li { max-width: 100%; }
 }
