@@ -86,7 +86,12 @@ const projects: Project[] = [
     "id": 1,
     "name": "Impacts",
     "description": "A project focused on creating meaningful impact.",
-    "media": [{ src: "/images/Impact.png", alt: "Impacts project visual", width: 1678, height: 768 }],
+    "media": [
+      { src: "/images/FirstImpact.svg", alt: "Impacts project introduction", width: 2348, height: 1659 },
+      { src: "/images/Notfication2Impact.svg", alt: "Impacts notification design", width: 1414, height: 1028 },
+      { src: "/images/ThirdImpact.svg", alt: "Impacts project design overview", width: 1896, height: 1779 },
+      { src: "/images/Finalshowcase.svg", alt: "Impacts final showcase", width: 8166, height: 5262 },
+    ],
     "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
     "stack": [
       "Impact",
