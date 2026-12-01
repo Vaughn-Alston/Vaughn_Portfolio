@@ -1,0 +1,61 @@
+.section {
+  padding: clamp(28px, 4vh, 48px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.section h3 {
+  margin: 0 0 24px;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.copy {
+  max-width: 680px;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.experience {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.experience h4 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.label {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.link {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .experience {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

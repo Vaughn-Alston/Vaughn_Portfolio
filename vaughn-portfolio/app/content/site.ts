@@ -1,6 +1,7 @@
 export const site = {
   name: "Vaughn Alston", mission: "I build end-to-end projects", missionHighlight: "with impact.",
-  intro: "Hey, I’m Vaughn — a computer science student turning ideas into experiences that make a difference.",
+  intro: "I’m a rising junior at El Camino College studying computer science. I’m an aspiring full-stack developer with experience in UI design and research.",
+  introDetail: "I enjoy building projects that make a positive impact on the people I meet.",
   role: "Full Stack Developer", specialties: "Front-End / UI Designer and UI Researcher", location: "Los Angeles, CA", availability: "Open to internships and full-time roles",
   contactLabel: "Get in Contact", headerContact: "Let’s talk", heroAside: ["CURIOUS MIND.", "MEANINGFUL WORK."], scrollLabel: "SCROLL TO EXPLORE", projectsLabel: "EXPLORE THE WORK", footerNote: "Built with intention", backToTop: "Back to top",
   email: "mailto:Vaughnalston383@gmail.com",
