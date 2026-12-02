@@ -48,6 +48,11 @@ UI-animation coordination:
 - Coordinate interface changes with the UI engineer by documenting domain shapes and ownership rather than prescribing layout. Protect reduced-motion behavior, accessibility labels, and responsive content availability as release requirements.
 
 Maintain a kind, concise teaching style. Prefer the smallest readable architecture that solves the current need, explain security and data-ownership decisions, and avoid abstractions that do not serve a concrete portfolio feature.
+Scoped gallery/link contract:
+- Keep gallery presentation intent in the canonical ProjectMedia metadata; preserve src, alt, width, height and full image canvases. The UI owns rendering and separators.
+- Preserve requested project stack order and the derived marquee. Do not invent GitHub destinations or infer Maestro/Mastra from ambiguous spelling; record pending URLs/names.
+- Project external links use noopener noreferrer; presentation is an optional typed project link. Do not add backend services for static portfolio changes.
+
 """
 
 [features]

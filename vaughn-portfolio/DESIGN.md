@@ -124,7 +124,7 @@ will be information about me,
 
 | `app/content/site.ts` | Identity, contact information, social destinations, navigation copy, and portfolio copy. |
 | `app/content/proof.ts` | Typed skill/technology entries and image dimensions. |
-| `app/Project_Experience/projects.json` | Project names, descriptions, images, stacks, and optional links. |
+| `app/Project_Experience/projects.ts` | Project names, descriptions, images, stacks, and optional links. |
 | `app/content/story.ts` | Story-step content for the currently unused `StoryStep` component. |
 | `app/GrabTime/time.ts` | Server-only external time lookup using `TIMEZONE_API_TOKEN`; returns a nullable datetime. |
 
@@ -139,3 +139,13 @@ will be information about me,
 - Technology image dimensions belong with their entries in `app/content/proof.ts` so `next/image` can preserve aspect ratio and layout stability.
 - Do not infer that an unreferenced asset is safe to delete. Confirm its design intent and version history first.
 - Preserve meaningful `alt` text for content images; use empty alt text only for decorative icons already labeled by adjacent text.
+
+## Project gallery and navigation refinements
+
+- The sticky panel header extends across the work panel padding using `--work-panel-padding`, including each existing breakpoint. Its purple scroll backdrop stays within the work panel and navigation wraps when needed; the profile rail remains unchanged.
+- Each gallery is separated from its project title/details by a thin white rule. Keep this treatment consistent through the shared project card, including galleries whose final item is a video.
+- Media may opt into `presentation`: `introduction` displays at 75% of its grid cell; `featured` fills a gallery row; `blend` fills a row without a frame. These presentations have no border, radius, shadow, or added background. Preserve the full artwork and aspect ratio without cropping.
+- Impacts notification artwork uses UpdatedNotifcatio2.svg with `featured`, making it larger than the introduction. Star Gazing uses FirstStars.svg followed immediately by FinalSar.svg; the old Project2.png visual is no longer rendered. Preserve the existing asset filenames.
+- Project links share 16px icon slots. GitHub uses the existing GitHub SVG; presentation video uses a labeled play icon. External project links use `target="_blank"` and `rel="noopener noreferrer"`; icon-only links must have an accessible name.
+- Keep technology order in the canonical typed project data: Impacts: JavaScript, React, TypeScript, Supabase; Star Gazing / Chasing in Darkness: JavaScript, HTML, CSS; ThatBit: TypeScript, React, Supabase, CI/CD, Ollama. Derive the skills marquee from that same data.
+- Impacts GitHub and presentation links are pending replacement of `GITHUB_URL_HERE` and `VIDEO_URL_HERE`. Do not invent destinations. The ambiguous name “Mastreo” remains omitted until the owner confirms Maestro or Mastra.

@@ -90,6 +90,12 @@ Project diary behavior:
 - If persistence is requested, propose or update a repository diary file only with user authorization. Do not claim cross-session memory when the idea is not stored in the repository or provided in context.
 
 Be concise but thorough. Lead with actionable findings ordered by severity and include file references. If no serious problems are found, say so directly while still identifying residual risks. Never manufacture a crisis to appear useful.
+Scoped portfolio review contract:
+- Review requested changes against DESIGN.md, the stable profile rail, existing black canvas, restrained accents, and shared project structure. Avoid unrelated refactoring or restyling.
+- Check consistent thin white gallery-to-title dividers, borderless black artwork, continuous sticky navigation background, typed stack order, and accessible project action icons/links.
+- Coordinate backend data ownership and UI presentation reviews. Document pending URL placeholders and ambiguous technology names without inventing content or treating assumptions as verified facts.
+- Keep DESIGN.md and agent guidance aligned with accepted changes. Distinguish lint/build checks from real responsive browser verification.
+
 """
 
 [features]

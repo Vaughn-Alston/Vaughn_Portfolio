@@ -1,12 +1,13 @@
 // ----- Project data types -----
 
-export type ProjectLink = "demo" | "github" | "figma" | "canva" | "architecture" | "devpost";
+export type ProjectLink = "demo" | "github" | "figma" | "canva" | "architecture" | "devpost" | "video";
 
 type ProjectMedia = {
   src: string;
   alt: string;
   width: number;
   height: number;
+  presentation?: "blend" | "introduction" | "featured";
 };
 
 type ProjectVideoDemo = {
@@ -57,8 +58,7 @@ export const thatBit: Project = {
       height: 1331,
     },
   ],
-  stack: ["Expo", "React Native", "TypeScript", "Expo Router", "Python", "FastAPI", "StepFun"],
-  skills: ["GitHub Actions", "CI/CD", "Full-Stack Development", "Forward Development", "AI Integration", "AI Engineering"],
+  stack: ["TypeScript", "React", "Supabase", "CI/CD", "Ollama"],
   links: {
     github: "https://github.com/Vaughn-Alston/Spidify",
     figma: null,
@@ -87,19 +87,17 @@ const projects: Project[] = [
     "name": "Impacts",
     "description": "A project focused on creating meaningful impact.",
     "media": [
-      { src: "/images/FirstImpact.svg", alt: "Impacts project introduction", width: 2348, height: 1659 },
-      { src: "/images/Notfication2Impact.svg", alt: "Impacts notification design", width: 1414, height: 1028 },
+      { src: "/images/FirstImpact.svg", alt: "Impacts project introduction", width: 2348, height: 1659, presentation: "introduction" },
+      { src: "/images/UpdatedNotifcatio2.svg", alt: "Impacts notification design", width: 1414, height: 1099, presentation: "featured" },
       { src: "/images/ThirdImpact.svg", alt: "Impacts project design overview", width: 1896, height: 1779 },
       { src: "/images/Finalshowcase.svg", alt: "Impacts final showcase", width: 8166, height: 5262 },
     ],
     "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
-    "stack": [
-      "Impact",
-      "Project"
-    ],
+    "stack": ["JavaScript", "React", "TypeScript", "Supabase"],
     "links": {
       "demo": null,
-      "github": null,
+      "github": "GITHUB_URL_HERE",
+      "video": "VIDEO_URL_HERE",
       "architecture": null,
       "devpost": null
     }
@@ -110,15 +108,15 @@ const projects: Project[] = [
     "id": 2,
     "name": "Star Gazing",
     "description": "An exploration of the night sky through an interactive star catalog.",
-    "media": [{ src: "/images/Project2.png", alt: "Star Gazing project visual", width: 3024, height: 1714 }],
-    "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
-    "stack": [
-      "Web",
-      "Exploration"
+    "media": [
+      { src: "/images/FirstStars.svg", alt: "Star Gazing introduction to the Chasing in Darkness star catalog", width: 8533, height: 7992, presentation: "blend" },
+      { src: "/images/FinalSar.svg", alt: "Star Gazing final star catalog showcase for Chasing in Darkness", width: 7994, height: 5797, presentation: "blend" },
     ],
+    "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
+    "stack": ["JavaScript", "HTML", "CSS"],
     "links": {
       "demo": "https://vaughn-alston.github.io/Vaughn_Alston-Star-Catalog/index.html",
-      "github": null,
+      "github": "https://github.com/Vaughn-Alston/Vaughn_Alston-Star-Catalog",
       "architecture": null,
       "devpost": null
     }

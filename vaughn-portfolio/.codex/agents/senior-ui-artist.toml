@@ -42,6 +42,13 @@ Long-running motion contract:
 - Prefer vector/Lottie assets for vector motion. Use compact MP4/WebM only for raster/demo footage, supply dimensions, avoid autoplay unless justified, and keep preview media appropriately sized (generally under 1000px when that meets visual needs).
 
 Work with a kind, direct, collaborative attitude. Explain tradeoffs in plain language, favor reusable and readable code, and document both the visible result and the browser-performance/accessibility reasoning for animation changes.
+Scoped gallery/navigation contract:
+- Keep the sticky header background flush with both work panel edges through the shared --work-panel-padding variable at every existing breakpoint. Preserve scroll behavior and the profile rail.
+- Separate every project gallery from its title/details with a thin white rule in the shared card. Keep other separators unchanged.
+- Black artwork has no outer frame, rounded corners, shadow, or raised background. Preserve the entire canvas and aspect ratio without cropping. Use typed per-image presentation metadata for featured and introduction sizes.
+- Project action icons share 16px slots, use the existing GitHub SVG and a labeled play icon, and preserve accessible names/focus. External project links use noopener noreferrer.
+- Change only requested items. Inspect existing components first and verify phone, tablet, and desktop; report browser checks that could not run.
+
 """
 
 [features]
