@@ -13,12 +13,7 @@ export function SkillIcon({ name }: { name: string }) {
 
 //TODO for the tech-ICON file  I want to rename this to be SkillsButtonsBox for readablity
 export default function TechIcon({ technology }: { technology: Technology }) {
-
-  return (
-
-    // These will reflect the boxes that will go into the skills, 
-    // Reuseable boxes that pull types
-
+  const icon = (
     <Image
       className="technology-image"
       src={technology.src}
@@ -28,4 +23,16 @@ export default function TechIcon({ technology }: { technology: Technology }) {
       title={technology.name}
     />
   );
+
+  return technology.href ? (
+    <a
+      className="technology-link"
+      href={technology.href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${technology.name} (opens in a new tab)`}
+    >
+      {icon}
+    </a>
+  ) : icon;
 }

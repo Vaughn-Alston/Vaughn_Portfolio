@@ -7,9 +7,10 @@ import PanelHeader from "@/app/components/panel-header";
 import ProjectGrid from "@/app/components/project-grid";
 import SkillsMarquee from "@/app/components/skills-marquee";
 import { site } from "@/app/content/site";
+import { technologies } from "@/app/content/proof";
 import projects, { getProjectSkillNames } from "@/app/Project_Experience/projects";
 
-const projectSkillNames = [...new Set(projects.flatMap(getProjectSkillNames))];
+const projectSkillNames = [...new Set([...projects.flatMap(getProjectSkillNames), ...technologies.map((technology) => technology.name)])];
 
 export default function Home() {
   return (
