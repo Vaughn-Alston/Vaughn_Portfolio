@@ -67,19 +67,6 @@ export default function WorkExperiencePage() {
             </a>
           ))}
         </nav>
-        <a
-          className="resume-link"
-          href="/icons/Resume.svg"
-          download
-          aria-label="Download Vaughn's resume"
-        >
-          <Image
-            src="/icons/Resume.svg"
-            width={202}
-            height={47}
-            alt="Resume download"
-          />
-        </a>
         <p className="profile-copyright">Copyright © Vaughn Alston</p>
       </aside>
       <section className="work-panel" aria-label="Work experience">
