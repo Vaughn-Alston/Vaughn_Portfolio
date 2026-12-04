@@ -107,7 +107,7 @@ will be information about me,
 
 #### Skills marquee motion
 
-- The displayed skill names are derived from the typed project collection through `getProjectSkillNames`; the marquee does not maintain a second skill-name list.
+- The marquee starts with skills derived from the typed project collection through `getProjectSkillNames`, then includes the remaining registered skill icons without duplicates.
 - A single CSS-animated track contains two identical intrinsic-width groups. Matching half-gap padding on each group keeps the final-to-first seam equal to every internal gap, while translating the two-group track by exactly 50% lands on the duplicate group without a visible jump.
 - Continuous motion uses only a compositor-friendly `transform`. There are no animation timers, animation-frame callbacks, or repeated layout reads, which keeps CPU and main-thread work stable during long browser sessions.
 - The duplicate group is hidden from assistive technology. The marquee pauses on devices with hover and a fine pointer.
@@ -147,5 +147,5 @@ will be information about me,
 - Media may opt into `presentation`: `introduction` displays at 75% of its grid cell; `featured` fills a gallery row; `blend` fills a row without a frame. These presentations have no border, radius, shadow, or added background. Preserve the full artwork and aspect ratio without cropping.
 - Impacts notification artwork uses UpdatedNotifcatio2.svg with `featured`, making it larger than the introduction. Star Gazing uses FirstStars.svg followed immediately by FinalSar.svg; the old Project2.png visual is no longer rendered. Preserve the existing asset filenames.
 - Project links share 16px icon slots. GitHub uses the existing GitHub SVG; presentation video uses a labeled play icon. External project links use `target="_blank"` and `rel="noopener noreferrer"`; icon-only links must have an accessible name.
-- Keep technology order in the canonical typed project data: Impacts: JavaScript, React, TypeScript, Supabase; Star Gazing / Chasing in Darkness: JavaScript, HTML, CSS; ThatBit: TypeScript, React, Supabase, CI/CD, Ollama. Derive the skills marquee from that same data.
-- Impacts GitHub and presentation links are pending replacement of `GITHUB_URL_HERE` and `VIDEO_URL_HERE`. Do not invent destinations. The ambiguous name “Mastreo” remains omitted until the owner confirms Maestro or Mastra.
+- Keep project skill order in the canonical typed project data. The marquee also displays the remaining icons registered in `app/content/proof.ts`.
+- Impacts GitHub and presentation links are pending replacement of `GITHUB_URL_HERE` and `VIDEO_URL_HERE`. Do not invent destinations. Maestro is included on ThatBit as requested by the owner.

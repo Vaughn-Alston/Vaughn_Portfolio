@@ -76,7 +76,7 @@ function ProjectVideoDemos({ demos, projectName }: {
 
 export function ProjectCard({ project }: { project: Project }) {
   const { name, description, media, links, dates, videoDemos } = project;
-  const primaryLink = links.demo ?? links.github ?? links.devpost;
+  const primaryLink = [links.demo, links.github, links.devpost].find((href) => href && !href.endsWith("_URL_HERE"));
   const projectSkills = getProjectSkillNames(project);
 
   return (
@@ -125,13 +125,17 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="project-tags">
           {(Object.keys(linkLabels) as ProjectLink[]).map((key) => {
             const href = links[key];
-            return href ? <ProjectTag key={key} href={href} prominent={key === "demo" || key === "github"} {...linkLabels[key]} /> : null;
+            return key !== "github" && href && !href.endsWith("_URL_HERE") ? <ProjectTag key={key} href={href} prominent={key === "demo"} {...linkLabels[key]} /> : null;
           })}
         </div>
         {projectSkills.length > 0 && (
           <ul className="project-stack" role="list" aria-label="Project skills and technologies">
             {projectSkills.map((name) => (
-              <li key={name}><SkillIcon name={name} /></li>
+              <li key={name}>
+                {name === "GitHub" && links.github && !links.github.endsWith("_URL_HERE") ? (
+                  <a href={links.github} target="_blank" rel="noopener noreferrer" aria-label={`${name} repository for ${project.name} (opens in a new tab)`}><SkillIcon name={name} /></a>
+                ) : <SkillIcon name={name} />}
+              </li>
             ))}
           </ul>
         )}

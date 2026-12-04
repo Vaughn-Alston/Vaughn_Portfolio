@@ -58,7 +58,7 @@ export const thatBit: Project = {
       height: 1331,
     },
   ],
-  stack: ["TypeScript", "React", "Supabase", "CI/CD", "Ollama"],
+  stack: ["Maestro", "Loom", "GitHub", "HTML", "CSS", "JavaScript", "React", "Figma", "Supabase"],
   links: {
     github: "https://github.com/Vaughn-Alston/Spidify",
     figma: null,
@@ -93,7 +93,7 @@ const projects: Project[] = [
       { src: "/images/Finalshowcase.svg", alt: "Impacts final showcase", width: 8166, height: 5262 },
     ],
     "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
-    "stack": ["JavaScript", "React", "TypeScript", "Supabase"],
+    "stack": ["HTML", "CSS", "JavaScript", "React", "Supabase", "Figma", "GitHub"],
     "links": {
       "demo": null,
       "github": "GITHUB_URL_HERE",
@@ -113,7 +113,7 @@ const projects: Project[] = [
       { src: "/images/FinalSar.svg", alt: "Star Gazing final star catalog showcase for Chasing in Darkness", width: 7994, height: 5797, presentation: "blend" },
     ],
     "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
-    "stack": ["JavaScript", "HTML", "CSS"],
+    "stack": ["GitHub", "JavaScript", "HTML", "CSS", "Figma"],
     "links": {
       "demo": "https://vaughn-alston.github.io/Vaughn_Alston-Star-Catalog/index.html",
       "github": "https://github.com/Vaughn-Alston/Vaughn_Alston-Star-Catalog",
@@ -129,13 +129,10 @@ const projects: Project[] = [
     "description": "An idea built around the ripple effect of making a difference.",
     "media": [{ src: "/images/THERIPPLE.png", alt: "Ripple Effect project visual", width: 333, height: 222 }],
     "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
-    "stack": [
-      "Hackathon",
-      "Impact"
-    ],
+    "stack": ["GitHub", "Visko"],
     "links": {
       "demo": null,
-      "github": null,
+      "github": "https://github.com/Vaughn-Alston/Hackaton_Immerse_Bay2026",
       "architecture": null,
       "devpost": "https://devpost.com/software/the-ripple?ref_content=my-projects-tab&ref_feature=my_projects"
     }

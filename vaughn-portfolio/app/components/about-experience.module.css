@@ -9,6 +9,26 @@
   line-height: 1.2;
 }
 
+.about {
+  margin-bottom: clamp(28px, 4vh, 48px);
+  padding: clamp(20px, 3vw, 36px);
+  border: 0;
+  border-radius: 12px;
+  background: #242424;
+}
+
+.about .copy + .copy { margin-top: 16px; }
+
+.experienceTitle {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+.jobTitle { display: flex; align-items: center; gap: 12px; }
+.jobTitle span { min-width: 0; overflow-wrap: anywhere; }
+.logo { width: 40px; height: 40px; flex: 0 0 40px; object-fit: contain; }
+
 .copy {
   max-width: 680px;
   margin: 0;
@@ -17,12 +37,9 @@
   line-height: 1.7;
 }
 
-.experience {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
+.experienceList { display: grid; gap: 28px; }
+
+.experience { max-width: 760px; }
 
 .experience h4 {
   margin: 0 0 8px;
@@ -38,24 +55,6 @@
   text-transform: uppercase;
 }
 
-.link {
-  flex-shrink: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.link:hover {
-  color: var(--accent);
-}
-
-.link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-@media (max-width: 767px) {
-  .experience {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
+.details { margin: 0; color: var(--text-secondary); font-size: 0.85rem; }
+.experience ul { margin: 12px 0 0; padding-left: 1.2rem; color: var(--text-primary); line-height: 1.6; }
+.experience li + li { margin-top: 6px; }

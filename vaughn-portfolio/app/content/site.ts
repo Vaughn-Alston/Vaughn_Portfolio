@@ -12,7 +12,13 @@ export const site = {
     { label: "Devpost", href: "https://devpost.com/Vaughn-Alston?ref_content=participants-page&ref_feature=portfolio&ref_medium=button&_gl=1*1nfy7vk*_gcl_au*MjA2MzUxMTM1OS4xNzk0NzA4MTkw*_ga*NzcxODI1Mzk4LjE3OTQ3MDgxOTA.*_ga_0YHJK3Y10M*czE3OTQ4ODE2NTEkbzgkZzEkdDE3OTQ4ODE3OTYkajMyJGwwJGgw" },
   ],
   proof: { eyebrow: "01 / THE TOOLKIT", title: "Proof of", highlight: "work.", description: "A little bit of everything it takes to bring an idea to life." },
-  story: { eyebrow: "02 / THE JOURNEY", title: "A little about", highlight: "the journey.", description: "Always learning, always building, and always looking for the next meaningful challenge.", introTitle: "Curiosity is where it starts.", intro: "I’m a computer science student who enjoys turning ideas into thoughtful, useful experiences. Every project is an opportunity to learn, build, and make an impact." },
+  story: {
+    eyebrow: "02 / THE JOURNEY", title: "A little about", highlight: "the journey.",
+    description: "Always learning, always building, and always looking for the next meaningful challenge.",
+    introTitle: "Curiosity is where it starts.",
+    intro: "I’m a computer science student at El Camino College who loves creating projects. I enjoy pitching, researching, developing, and teaching—contributing across the full scope of a project to make a positive impact on companies and communities.",
+    experience: "My professional experience includes Snap Inc. and Wrkz Inc., alongside hackathon experiences at Immerse the Bay 2026 and LA Hacks 2026.",
+  },
   projects: { eyebrow: "03 / SELECTED WORK", title: "Made with", highlight: "purpose.", description: "A collection of projects, experiments, and ideas brought to life." },
   contact: { eyebrow: "HAVE AN IDEA?", title: "Let’s make something", highlight: "matter." },
 };
