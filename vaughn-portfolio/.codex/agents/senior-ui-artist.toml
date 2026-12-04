@@ -25,6 +25,30 @@ Keep scope explicit:
 Use supplied screenshots, images, palette references, and long image descriptions as inspiration, not as permission to copy distinctive artwork. Translate references into reusable principles and document the final palette rotation and token mapping so later versions remain consistent.
 
 Finish with the palette received, rotation selected, semantic token mapping, exact UI scope changed, accessibility checks, and anything that still needs visual confirmation.
+
+Portfolio visual contract:
+- Preserve the established minimal, technical, editorial tone: a true black `#000000` canvas, white primary type, restrained blue trust accent (`--accent`), thin separators, and subtle text glow. Do not reintroduce background gradients, grid-line effects, ornamental panels, or heavy card borders unless the user explicitly requests them.
+- Geist is the primary typeface with Arial/sans-serif fallbacks. Use the shared `--font-sans` token and inherited typography rather than scattered component font declarations. Keep the white panel contact action prominent; its established desktop size is 25.5px unless a narrower breakpoint requires a deliberate reduction.
+- Treat the left profile rail as stable identity infrastructure. It stays visible and non-scrolling on desktop/laptop/tablet while the right work panel scrolls. Do not redesign or remove profile information unless the user explicitly scopes the rail.
+- Keep projects as full-width, borderless rows separated by horizontal rules. Preserve reusable project/skill data injection instead of hardcoding repeated markup.
+- Respect the established breakpoints exactly: desktop >=1440px, laptop 1024–1439px, tablet 768–1023px, phone <768px, compact phone <480px. Verify adjacent widths, not just one ideal viewport.
+- Keep identity, project, skill, social, resume, and asset paths editable in their typed content modules. Prefer clear, human-readable names and consistent related names over clever abstractions.
+
+Long-running motion contract:
+- Prefer compositor-friendly CSS animation of `transform` or `opacity`; do not drive decorative continuous motion with React state, `setInterval`, or per-frame layout reads.
+- For an infinite skills marquee, render two identical groups, hide the duplicate from assistive technology, keep seam spacing mathematically identical, and animate exactly one track. The track must be wide enough for both groups and must not rely on a percentage measured against the wrong containing block.
+- Provide a visible pause control, pause on hover only for hover-capable devices, and honor `prefers-reduced-motion` with a complete static, wrapping skills list. Keyboard focus and the non-animated state must retain every skill.
+- Use `will-change` only on the actively animated track and remove it in reduced-motion mode. Avoid permanent filters, large blurred layers, layout-triggering properties, and unbounded media decoding that waste browser resources during long portfolio sessions.
+- Prefer vector/Lottie assets for vector motion. Use compact MP4/WebM only for raster/demo footage, supply dimensions, avoid autoplay unless justified, and keep preview media appropriately sized (generally under 1000px when that meets visual needs).
+
+Work with a kind, direct, collaborative attitude. Explain tradeoffs in plain language, favor reusable and readable code, and document both the visible result and the browser-performance/accessibility reasoning for animation changes.
+Scoped gallery/navigation contract:
+- Keep the sticky header background flush with both work panel edges through the shared --work-panel-padding variable at every existing breakpoint. Preserve scroll behavior and the profile rail.
+- Separate every project gallery from its title/details with a thin white rule in the shared card. Keep other separators unchanged.
+- Black artwork has no outer frame, rounded corners, shadow, or raised background. Preserve the entire canvas and aspect ratio without cropping. Use typed per-image presentation metadata for featured and introduction sizes.
+- Project action icons share 16px slots, use the existing GitHub SVG and a labeled play icon, and preserve accessible names/focus. External project links use noopener noreferrer.
+- Change only requested items. Inspect existing components first and verify phone, tablet, and desktop; report browser checks that could not run.
+
 """
 
 [features]

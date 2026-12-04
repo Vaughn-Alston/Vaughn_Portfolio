@@ -1,17 +1,16 @@
 import Image from "next/image";
 import { Suspense } from "react";
+import AboutExperience from "@/app/components/about-experience";
 import LiveClock from "@/app/components/live-clock";
 import LocalTime from "@/app/components/local-time";
+import PanelHeader from "@/app/components/panel-header";
 import ProjectGrid from "@/app/components/project-grid";
-import { SkillIcon } from "@/app/components/tech-icon";
-import { technologies } from "@/app/content/proof";
+import SkillsMarquee from "@/app/components/skills-marquee";
 import { site } from "@/app/content/site";
+import { technologies } from "@/app/content/proof";
 import projects, { getProjectSkillNames } from "@/app/Project_Experience/projects";
 
-const skillNames = [...new Set([
-  ...technologies.map(({ name }) => name),
-  ...projects.flatMap(getProjectSkillNames),
-])];
+const projectSkillNames = [...new Set([...projects.flatMap(getProjectSkillNames), ...technologies.map((technology) => technology.name)])];
 
 export default function Home() {
   return (
@@ -20,7 +19,7 @@ export default function Home() {
         <a className="wordmark" href="#top" aria-label={`${site.name}, home`}>VAUGHN<span>✳</span></a>
 
         <div className="profile-picture">
-          <Image src="/images/Profile.svg" alt={`Portrait of ${site.name}`} fill priority sizes="260px" />
+          <Image src="/images/Profile.webp" alt={`Portrait of ${site.name}`} fill priority sizes="260px" />
         </div>
 
         <div className="profile-heading">
@@ -59,42 +58,35 @@ export default function Home() {
           ))}
         </nav>
 
-        <a className="resume-link" href="/icons/Resume.svg" download aria-label="Download Vaughn's resume">
-          <Image src="/icons/Resume.svg" width={202} height={47} alt="Resume download" />
-        </a>
-
         <p className="profile-copyright">Copyright © Vaughn Alston</p>
       </aside>
 
       <section className="work-panel" aria-label="Portfolio work">
-        <header className="panel-header">
+        <PanelHeader>
           <a href="#expertise">Expertise</a>
+          <a href="#about">About Me</a>
+          <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
-          <a href="/work-experience">Work Experience</a>
           <a
             className="panel-contact"
             href={site.socials.find((social) => social.label === "LinkedIn")?.href}
           >
             Let’s work together <span aria-hidden="true">↗</span>
           </a>
-        </header>
+        </PanelHeader>
 
         <div className="mission">
           <p className="section-kicker">FULL-STACK ENGINEER · LOS ANGELES</p>
           <h2>Building projects<br />with <span>impact.</span></h2>
-          <p className="mission-copy">{site.intro}</p>
+          <div className="mission-copy">
+            <p>{site.intro}</p>
+            <p className="mission-detail">{site.introDetail}</p>
+          </div>
         </div>
 
-        <section className="expertise" id="expertise" aria-label="Skills">
-          <h3 className="skills-title">Skills</h3>
-          <div className="skills-frame">
-            <div className="technology-container">
-              {skillNames.map((name) => (
-                <SkillIcon key={name} name={name} />
-              ))}
-            </div>
-          </div>
-        </section>
+        <SkillsMarquee names={projectSkillNames} />
+
+        <AboutExperience />
 
         <section className="projects" id="projects" aria-labelledby="projects-title">
           <div className="section-title-row">

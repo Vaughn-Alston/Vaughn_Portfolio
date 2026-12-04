@@ -105,6 +105,14 @@ will be information about me,
 - Single skills frame populated from typed technology data.
 - Project collection with images, descriptions, stack labels, optional external links, and optional screenshot carousel controls.
 
+#### Skills marquee motion
+
+- The marquee starts with skills derived from the typed project collection through `getProjectSkillNames`, then includes the remaining registered skill icons without duplicates.
+- A single CSS-animated track contains two identical intrinsic-width groups. Matching half-gap padding on each group keeps the final-to-first seam equal to every internal gap, while translating the two-group track by exactly 50% lands on the duplicate group without a visible jump.
+- Continuous motion uses only a compositor-friendly `transform`. There are no animation timers, animation-frame callbacks, or repeated layout reads, which keeps CPU and main-thread work stable during long browser sessions.
+- The duplicate group is hidden from assistive technology. The marquee pauses on devices with hover and a fine pointer.
+- `prefers-reduced-motion` removes the animation and `will-change`, hides the redundant group and motion control, and wraps the complete primary skill list as static content.
+
 ### Work experience
 
 - Reuses the visual shell, profile information, clock, social links, and contact action.
@@ -116,7 +124,7 @@ will be information about me,
 
 | `app/content/site.ts` | Identity, contact information, social destinations, navigation copy, and portfolio copy. |
 | `app/content/proof.ts` | Typed skill/technology entries and image dimensions. |
-| `app/Project_Experience/projects.json` | Project names, descriptions, images, stacks, and optional links. |
+| `app/Project_Experience/projects.ts` | Project names, descriptions, images, stacks, and optional links. |
 | `app/content/story.ts` | Story-step content for the currently unused `StoryStep` component. |
 | `app/GrabTime/time.ts` | Server-only external time lookup using `TIMEZONE_API_TOKEN`; returns a nullable datetime. |
 
@@ -131,3 +139,20 @@ will be information about me,
 - Technology image dimensions belong with their entries in `app/content/proof.ts` so `next/image` can preserve aspect ratio and layout stability.
 - Do not infer that an unreferenced asset is safe to delete. Confirm its design intent and version history first.
 - Preserve meaningful `alt` text for content images; use empty alt text only for decorative icons already labeled by adjacent text.
+
+## Project gallery and navigation refinements
+
+- The sticky panel header extends across the work panel padding using `--work-panel-padding`, including each existing breakpoint. Its purple scroll backdrop stays within the work panel and navigation wraps when needed; the profile rail remains unchanged.
+- Below 768px the document scrolls; at 768px and above the work panel scrolls independently. Clear stale document offsets instantly on mount, resize, breakpoint changes, and page restoration so a scrolled mobile page cannot leave the desktop shell outside the viewport. Preserve the work panel's own scroll position. The supplied DevTools report identified stale document scrolling during the transition; verification of the source fix in the browser remains pending. Retest a fresh 768×803 load and a scrolled 767×803 → 768×803 transition, then 1024×803 and 1440×900, including anchors and image viewer controls.
+- Each gallery is separated from its project title/details by a thin white rule. Keep this treatment consistent through the shared project card, including galleries whose final item is a video.
+- Media may opt into `presentation`: `introduction` displays at 75% of its grid cell; `featured` fills a gallery row; `blend` fills a row without a frame. These presentations have no border, radius, shadow, or added background. Preserve the full artwork and aspect ratio without cropping.
+- Impacts notification artwork uses UpdatedNotifcatio2.webp with `featured`, making it larger than the introduction. Star Gazing uses FirstStars.webp followed immediately by FinalSar.webp; the old Project2.png visual is no longer rendered. Preserve the original SVG assets alongside the optimized exports.
+- Project links share 16px icon slots. GitHub uses the existing GitHub SVG; presentation video uses a labeled play icon. External project links use `target="_blank"` and `rel="noopener noreferrer"`; icon-only links must have an accessible name.
+- Keep project skill order in the canonical typed project data. The marquee also displays the remaining icons registered in `app/content/proof.ts`.
+- Impacts GitHub and presentation links are pending replacement of `GITHUB_URL_HERE` and `VIDEO_URL_HERE`. Do not invent destinations. Maestro is included on ThatBit as requested by the owner.
+
+### Optimized image exports
+
+- Project SVG artwork containing embedded raster images is exported to WebP at up to 1920px wide, quality 88. Corresponding `-large.webp` files use up to 3200px wide, quality 92. Neither export enlarges its source or crops the canvas; transparency and aspect ratio are preserved. The portrait uses a 600px-wide WebP on both routes.
+- `ProjectMedia.src` points to the gallery export and its dimensions. Optional `expandedSrc` points to the larger export. Render the expanded image only after the viewer opens, and remove it when the dialog closes; scrolling the gallery must not request the larger exports.
+- Preserve original SVGs for future re-exports. Keep existing media order, alt text, presentation flags, gallery layout, and video controls. Small vector skill icons remain SVGs.

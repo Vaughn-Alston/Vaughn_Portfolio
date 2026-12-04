@@ -1,12 +1,14 @@
 // ----- Project data types -----
 
-export type ProjectLink = "demo" | "github" | "figma" | "canva" | "architecture" | "devpost";
+export type ProjectLink = "demo" | "github" | "figma" | "canva" | "architecture" | "devpost" | "video";
 
 type ProjectMedia = {
   src: string;
+  expandedSrc?: string;
   alt: string;
   width: number;
   height: number;
+  presentation?: "blend" | "introduction" | "featured";
 };
 
 type ProjectVideoDemo = {
@@ -51,14 +53,14 @@ export const thatBit: Project = {
       height: 720,
     },
     {
-      src: "/images/ThatBitSecond.svg",
+      src: "/images/ThatBitSecond.webp",
+      expandedSrc: "/images/ThatBitSecond-large.webp",
       alt: "ThatBit app screenshot",
       width: 1103,
       height: 1331,
     },
   ],
-  stack: ["Expo", "React Native", "TypeScript", "Expo Router", "Python", "FastAPI", "StepFun"],
-  skills: ["GitHub Actions", "CI/CD", "Full-Stack Development", "Forward Development", "AI Integration", "AI Engineering"],
+  stack: ["Maestro", "Loom", "GitHub", "HTML", "CSS", "JavaScript", "React", "Figma", "Supabase"],
   links: {
     github: "https://github.com/Vaughn-Alston/Spidify",
     figma: null,
@@ -86,15 +88,18 @@ const projects: Project[] = [
     "id": 1,
     "name": "Impacts",
     "description": "A project focused on creating meaningful impact.",
-    "media": [{ src: "/images/Impact.png", alt: "Impacts project visual", width: 1678, height: 768 }],
-    "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
-    "stack": [
-      "Impact",
-      "Project"
+    "media": [
+      { src: "/images/FirstImpact.webp", expandedSrc: "/images/FirstImpact-large.webp", alt: "Impacts project introduction", width: 1920, height: 1357, presentation: "introduction" },
+      { src: "/images/UpdatedNotifcatio2.webp", expandedSrc: "/images/UpdatedNotifcatio2-large.webp", alt: "Impacts notification design", width: 1414, height: 1099, presentation: "featured" },
+      { src: "/images/ThirdImpact.webp", expandedSrc: "/images/ThirdImpact-large.webp", alt: "Impacts project design overview", width: 1896, height: 1779 },
+      { src: "/images/Finalshowcase.webp", expandedSrc: "/images/Finalshowcase-large.webp", alt: "Impacts final showcase", width: 1920, height: 1237 },
     ],
+    "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
+    "stack": ["HTML", "CSS", "JavaScript", "React", "Supabase", "Figma", "GitHub"],
     "links": {
       "demo": null,
-      "github": null,
+      "github": "GITHUB_URL_HERE",
+      "video": "VIDEO_URL_HERE",
       "architecture": null,
       "devpost": null
     }
@@ -105,15 +110,15 @@ const projects: Project[] = [
     "id": 2,
     "name": "Star Gazing",
     "description": "An exploration of the night sky through an interactive star catalog.",
-    "media": [{ src: "/images/Project2.png", alt: "Star Gazing project visual", width: 3024, height: 1714 }],
-    "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
-    "stack": [
-      "Web",
-      "Exploration"
+    "media": [
+      { src: "/images/FirstStars.webp", expandedSrc: "/images/FirstStars-large.webp", alt: "Star Gazing introduction to the Chasing in Darkness star catalog", width: 1920, height: 1798, presentation: "blend" },
+      { src: "/images/FinalSar.webp", expandedSrc: "/images/FinalSar-large.webp", alt: "Star Gazing final star catalog showcase for Chasing in Darkness", width: 1920, height: 1392, presentation: "blend" },
     ],
+    "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
+    "stack": ["GitHub", "JavaScript", "HTML", "CSS", "Figma"],
     "links": {
       "demo": "https://vaughn-alston.github.io/Vaughn_Alston-Star-Catalog/index.html",
-      "github": null,
+      "github": "https://github.com/Vaughn-Alston/Vaughn_Alston-Star-Catalog",
       "architecture": null,
       "devpost": null
     }
@@ -126,13 +131,10 @@ const projects: Project[] = [
     "description": "An idea built around the ripple effect of making a difference.",
     "media": [{ src: "/images/THERIPPLE.png", alt: "Ripple Effect project visual", width: 333, height: 222 }],
     "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
-    "stack": [
-      "Hackathon",
-      "Impact"
-    ],
+    "stack": ["GitHub", "Visko"],
     "links": {
       "demo": null,
-      "github": null,
+      "github": "https://github.com/Vaughn-Alston/Hackaton_Immerse_Bay2026",
       "architecture": null,
       "devpost": "https://devpost.com/software/the-ripple?ref_content=my-projects-tab&ref_feature=my_projects"
     }

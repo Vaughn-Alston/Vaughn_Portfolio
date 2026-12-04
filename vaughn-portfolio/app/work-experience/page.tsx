@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import LiveClock from "@/app/components/live-clock";
 import LocalTime from "@/app/components/local-time";
+import PanelHeader from "@/app/components/panel-header";
 import { site } from "@/app/content/site";
 import ProjectGrid from "@/app/components/project-grid";
 import { thatBit } from "@/app/Project_Experience/projects";
@@ -15,11 +16,11 @@ export default function WorkExperiencePage() {
         aria-label="Profile and contact information"
       >
         <Link className="wordmark" href="/" aria-label={`${site.name}, home`}>
-          VAUGHN<span>✳</span>
+          VAUGHN<span>  </span>
         </Link>
         <div className="profile-picture">
           <Image
-            src="/images/Profile.svg"
+            src="/images/Profile.webp"
             alt={`Portrait of ${site.name}`}
             fill
             priority
@@ -66,23 +67,10 @@ export default function WorkExperiencePage() {
             </a>
           ))}
         </nav>
-        <a
-          className="resume-link"
-          href="/icons/Resume.svg"
-          download
-          aria-label="Download Vaughn's resume"
-        >
-          <Image
-            src="/icons/Resume.svg"
-            width={202}
-            height={47}
-            alt="Resume download"
-          />
-        </a>
         <p className="profile-copyright">Copyright © Vaughn Alston</p>
       </aside>
       <section className="work-panel" aria-label="Work experience">
-        <header className="panel-header">
+        <PanelHeader>
           <Link href="/">Portfolio</Link>
           <Link href="/work-experience" aria-current="page">
             Work Experience
@@ -95,7 +83,7 @@ export default function WorkExperiencePage() {
           >
             Let’s work together <span aria-hidden="true">↗</span>
           </a>
-        </header>
+        </PanelHeader>
 
         <section className="projects" aria-labelledby="project-experience-title">
           <div className="section-title-row">

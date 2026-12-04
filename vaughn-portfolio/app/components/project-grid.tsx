@@ -1,22 +1,25 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { SkillIcon } from "@/app/components/tech-icon";
+import ProjectImage from "@/app/components/project-image";
 import allProjects, { getProjectSkillNames, type Project, type ProjectLink } from "@/app/Project_Experience/projects";
 
 // ----- Project links -----
 
-const linkLabels: Record<ProjectLink, { label: string; icon: string }> = {
-  demo: { label: "Live Demo", icon: "↗" },
-  github: { label: "GitHub", icon: "⌘" },
+const linkLabels: Record<ProjectLink, { label: string; icon: ReactNode }> = {
+  demo: { label: "Click to try the demo", icon: "↗" },
+  github: { label: "GitHub", icon: <Image src="/icons/github-social.svg" width={16} height={16} alt="" /> },
+  video: { label: "Presentation video", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m9 5 11 7-11 7Z" /></svg> },
   figma: { label: "Figma Design", icon: "↗" },
   canva: { label: "Canva Dashboard", icon: "↗" },
   architecture: { label: "Architecture", icon: "◇" },
   devpost: { label: "Dev Post", icon: "↗" },
 };
 
-export function ProjectTag({ href, label, icon }: { href: string; label: string; icon: string }) {
+export function ProjectTag({ href, label, icon, prominent = false }: { href: string; label: string; icon: ReactNode; prominent?: boolean }) {
   return (
-    <a className="project-tag" href={href} target="_blank" rel="noreferrer">
-      {label}<span aria-hidden="true">{icon}</span>
+    <a className={`project-tag${prominent ? " project-tag-primary" : ""}`} href={href} target="_blank" rel="noopener noreferrer">
+      {label}<span className="project-link-icon" aria-hidden="true">{icon}</span>
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
@@ -43,7 +46,7 @@ function ProjectVideoDemos({ demos, projectName }: {
       <ul className="project-demo-list" role="list">
         {demos.map(({ title, href, description, preview }) => (
           <li key={href}>
-            <a className="project-demo-card" href={href} target="_blank" rel="noreferrer">
+            <a className="project-demo-card" href={href} target="_blank" rel="noopener noreferrer">
               {preview && (
                 <Image
                   className="project-demo-image"
@@ -73,15 +76,15 @@ function ProjectVideoDemos({ demos, projectName }: {
 
 export function ProjectCard({ project }: { project: Project }) {
   const { name, description, media, links, dates, videoDemos } = project;
-  const primaryLink = links.demo ?? links.github ?? links.devpost;
+  const primaryLink = [links.demo, links.github, links.devpost].find((href) => href && !href.endsWith("_URL_HERE"));
   const projectSkills = getProjectSkillNames(project);
 
   return (
     <article className="project-card">
       {media?.length ? (
         <div className="project-gallery">
-          {media.map(({ src, alt, width, height }) => (
-            <div className="project-image" key={src}>
+          {media.map(({ src, expandedSrc, alt, width, height, presentation }) => (
+            <div className="project-image" data-presentation={presentation} key={src}>
               {src.endsWith(".mp4") ? (
                 <video
                   src={src}
@@ -96,12 +99,12 @@ export function ProjectCard({ project }: { project: Project }) {
                   preload="metadata"
                 />
               ) : (
-                <Image
+                <ProjectImage
                   src={src}
+                  expandedSrc={expandedSrc}
                   alt={alt}
                   width={width}
                   height={height}
-                  sizes="(max-width: 767px) calc(100vw - 40px), 70vw"
                 />
               )}
             </div>
@@ -110,7 +113,7 @@ export function ProjectCard({ project }: { project: Project }) {
       ) : null}
       <div className="project-details">
         <h3>
-          {primaryLink ? <a href={primaryLink} target="_blank" rel="noreferrer">{name}<span aria-hidden="true"> ↗</span></a> : name}
+          {primaryLink ? <a href={primaryLink} target="_blank" rel="noopener noreferrer">{name}<span aria-hidden="true"> ↗</span></a> : name}
         </h3>
         {dates && (
           <div className="project-dates">
@@ -123,13 +126,17 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="project-tags">
           {(Object.keys(linkLabels) as ProjectLink[]).map((key) => {
             const href = links[key];
-            return href ? <ProjectTag key={key} href={href} {...linkLabels[key]} /> : null;
+            return key !== "github" && href && !href.endsWith("_URL_HERE") ? <ProjectTag key={key} href={href} prominent={key === "demo"} {...linkLabels[key]} /> : null;
           })}
         </div>
         {projectSkills.length > 0 && (
           <ul className="project-stack" role="list" aria-label="Project skills and technologies">
             {projectSkills.map((name) => (
-              <li key={name}><SkillIcon name={name} /></li>
+              <li key={name}>
+                {name === "GitHub" && links.github && !links.github.endsWith("_URL_HERE") ? (
+                  <a href={links.github} target="_blank" rel="noopener noreferrer" aria-label={`${name} repository for ${project.name} (opens in a new tab)`}><SkillIcon name={name} /></a>
+                ) : <SkillIcon name={name} />}
+              </li>
             ))}
           </ul>
         )}

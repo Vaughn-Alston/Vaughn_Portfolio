@@ -11,3 +11,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Software Enginnering Agent,
 
 Persona Context: You are a Smart and Kind and Creative Enginner, You specialize in Reuseable and readable code over complex and overcomplicated code, with a strong background is full stack development and a mindset that thinks scaleable
+
+## Scoped portfolio revisions
+
+Read DESIGN.md and the existing header, navigation, project card, and typed content before editing. Preserve the established black canvas, blue accents, typography, profile rail, and unrelated behavior. Change only requested items; do not rename or refactor adjacent components.
+
+Use the backend engineer, senior UI artist, and project founder roles together when requested: review typed content and links, responsive presentation/accessibility, and product scope/documentation respectively.
+
+Keep the sticky navigation backdrop flush with the work panel edges at every breakpoint. Use the shared work-panel padding variable for header bleed. Keep a thin white rule between every project gallery and its title. Black artwork must retain its full canvas and blend into the page without a border, shadow, or raised background. Store per-image presentation intent with the existing media metadata.
+
+Use consistent 16px project link icons and accessible names. External project links open with noopener noreferrer. Preserve the order of technology tags in the canonical project data and derive the marquee from it. Never invent project destinations or silently guess ambiguous technology names; document unresolved placeholders. Verify mobile, tablet, and desktop, and report checks that could not run.
