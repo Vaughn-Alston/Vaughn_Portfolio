@@ -7,7 +7,7 @@ export default function PanelHeader({ children }: { children: ReactNode }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const panel = headerRef.current?.parentElement;
+    const panel = headerRef.current?.closest<HTMLElement>(".work-panel");
     if (!panel) return;
 
     const mobileLayout = window.matchMedia("(max-width: 767px)");
@@ -22,7 +22,7 @@ export default function PanelHeader({ children }: { children: ReactNode }) {
         ? -panel.getBoundingClientRect().top
         : panel.scrollTop;
 
-      setIsScrolled(panelOffset > 50);
+      setIsScrolled(panelOffset > 0);
     };
 
     updateHeader();
