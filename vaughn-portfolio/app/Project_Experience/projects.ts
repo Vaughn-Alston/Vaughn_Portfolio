@@ -4,6 +4,7 @@ export type ProjectLink = "demo" | "github" | "figma" | "canva" | "architecture"
 
 type ProjectMedia = {
   src: string;
+  expandedSrc?: string;
   alt: string;
   width: number;
   height: number;
@@ -52,7 +53,8 @@ export const thatBit: Project = {
       height: 720,
     },
     {
-      src: "/images/ThatBitSecond.svg",
+      src: "/images/ThatBitSecond.webp",
+      expandedSrc: "/images/ThatBitSecond-large.webp",
       alt: "ThatBit app screenshot",
       width: 1103,
       height: 1331,
@@ -87,10 +89,10 @@ const projects: Project[] = [
     "name": "Impacts",
     "description": "A project focused on creating meaningful impact.",
     "media": [
-      { src: "/images/FirstImpact.svg", alt: "Impacts project introduction", width: 2348, height: 1659, presentation: "introduction" },
-      { src: "/images/UpdatedNotifcatio2.svg", alt: "Impacts notification design", width: 1414, height: 1099, presentation: "featured" },
-      { src: "/images/ThirdImpact.svg", alt: "Impacts project design overview", width: 1896, height: 1779 },
-      { src: "/images/Finalshowcase.svg", alt: "Impacts final showcase", width: 8166, height: 5262 },
+      { src: "/images/FirstImpact.webp", expandedSrc: "/images/FirstImpact-large.webp", alt: "Impacts project introduction", width: 1920, height: 1357, presentation: "introduction" },
+      { src: "/images/UpdatedNotifcatio2.webp", expandedSrc: "/images/UpdatedNotifcatio2-large.webp", alt: "Impacts notification design", width: 1414, height: 1099, presentation: "featured" },
+      { src: "/images/ThirdImpact.webp", expandedSrc: "/images/ThirdImpact-large.webp", alt: "Impacts project design overview", width: 1896, height: 1779 },
+      { src: "/images/Finalshowcase.webp", expandedSrc: "/images/Finalshowcase-large.webp", alt: "Impacts final showcase", width: 1920, height: 1237 },
     ],
     "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
     "stack": ["HTML", "CSS", "JavaScript", "React", "Supabase", "Figma", "GitHub"],
@@ -109,8 +111,8 @@ const projects: Project[] = [
     "name": "Star Gazing",
     "description": "An exploration of the night sky through an interactive star catalog.",
     "media": [
-      { src: "/images/FirstStars.svg", alt: "Star Gazing introduction to the Chasing in Darkness star catalog", width: 8533, height: 7992, presentation: "blend" },
-      { src: "/images/FinalSar.svg", alt: "Star Gazing final star catalog showcase for Chasing in Darkness", width: 7994, height: 5797, presentation: "blend" },
+      { src: "/images/FirstStars.webp", expandedSrc: "/images/FirstStars-large.webp", alt: "Star Gazing introduction to the Chasing in Darkness star catalog", width: 1920, height: 1798, presentation: "blend" },
+      { src: "/images/FinalSar.webp", expandedSrc: "/images/FinalSar-large.webp", alt: "Star Gazing final star catalog showcase for Chasing in Darkness", width: 1920, height: 1392, presentation: "blend" },
     ],
     "originalDescription": "Add a concise description of the problem, your contribution, and the result.",
     "stack": ["GitHub", "JavaScript", "HTML", "CSS", "Figma"],

@@ -19,7 +19,7 @@ export default function Home() {
         <a className="wordmark" href="#top" aria-label={`${site.name}, home`}>VAUGHN<span>✳</span></a>
 
         <div className="profile-picture">
-          <Image src="/images/Profile.svg" alt={`Portrait of ${site.name}`} fill priority sizes="260px" />
+          <Image src="/images/Profile.webp" alt={`Portrait of ${site.name}`} fill priority sizes="260px" />
         </div>
 
         <div className="profile-heading">

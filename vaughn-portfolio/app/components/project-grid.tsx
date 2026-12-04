@@ -83,7 +83,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <article className="project-card">
       {media?.length ? (
         <div className="project-gallery">
-          {media.map(({ src, alt, width, height, presentation }) => (
+          {media.map(({ src, expandedSrc, alt, width, height, presentation }) => (
             <div className="project-image" data-presentation={presentation} key={src}>
               {src.endsWith(".mp4") ? (
                 <video
@@ -101,6 +101,7 @@ export function ProjectCard({ project }: { project: Project }) {
               ) : (
                 <ProjectImage
                   src={src}
+                  expandedSrc={expandedSrc}
                   alt={alt}
                   width={width}
                   height={height}

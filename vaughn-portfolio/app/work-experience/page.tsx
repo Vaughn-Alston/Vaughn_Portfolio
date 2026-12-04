@@ -20,7 +20,7 @@ export default function WorkExperiencePage() {
         </Link>
         <div className="profile-picture">
           <Image
-            src="/images/Profile.svg"
+            src="/images/Profile.webp"
             alt={`Portrait of ${site.name}`}
             fill
             priority
