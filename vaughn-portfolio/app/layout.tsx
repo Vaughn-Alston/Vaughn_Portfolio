@@ -3,6 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Vaughn Alston | Full-Stack Developer",
+  icons: { icon: "/images/Logos.svg" },
   description:
     "Vaughn Alston's portfolio — full-stack development, cloud systems, and useful AI integrations.",
 };
