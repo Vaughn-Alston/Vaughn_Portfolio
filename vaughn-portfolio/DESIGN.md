@@ -41,7 +41,7 @@ These are suggestions for later review. Nothing listed here should be deleted or
 
 1. The profile rail markup is duplicated in `app/page.tsx` and `app/work-experience/page.tsx`. A future `ProfileRail` component could accept the home-link behavior as a prop.
 2. The sticky panel header and LinkedIn contact treatment appear on both routes. A future `PanelHeader` could accept route-specific navigation children.
-3. Email, social, and resume link markup is repeated across both profile rails. It should be consolidated with the rail rather than split into unrelated abstractions.
+3. Both profile rails use the shared `SocialLinks` component. The email link remains part of each profile rail.
 4. `PillButton` and `ProjectTag` overlap as pill-like link primitives, but their content and accessibility behavior differ. Compare requirements before merging.
 5. `Footer` repeats social and email destinations already shown in the profile rail and is currently unused.
 6. `ProofCard` and `StoryStep` are unused card-like components. Keep them until their intended sections are confirmed.
@@ -96,6 +96,7 @@ Page CSS cannot restyle text embedded inside an SVG or raster image loaded throu
 - Wordmark, portrait, name and role.
 - Server-loaded Los Angeles time with a client-side ticking clock.
 - Availability status, email link, social links, resume download, and copyright.
+- Social and resume links show local artwork on hover and keyboard focus. The resume preview includes a text link that downloads the PDF.
 Left Side / Aside Rail profile is is to not be touched, the idea is that that the left side of the screen will always be aviable because that 
 will be information about me, 
 
@@ -108,7 +109,7 @@ will be information about me,
 #### Skills marquee motion
 
 - The marquee starts with skills derived from the typed project collection through `getProjectSkillNames`, then includes the remaining registered skill icons without duplicates.
-- A single CSS-animated track contains two identical intrinsic-width groups. Matching half-gap padding on each group keeps the final-to-first seam equal to every internal gap, while translating the two-group track by exactly 50% lands on the duplicate group without a visible jump.
+- A single CSS-animated track contains two identical intrinsic-width groups. Each group has a trailing margin equal to its internal gap. Translating the track by exactly 50% lands on the duplicate group without a visible jump.
 - Continuous motion uses only a compositor-friendly `transform`. There are no animation timers, animation-frame callbacks, or repeated layout reads, which keeps CPU and main-thread work stable during long browser sessions.
 - The duplicate group is hidden from assistive technology. The marquee pauses on devices with hover and a fine pointer.
 - `prefers-reduced-motion` removes the animation and `will-change`, hides the redundant group and motion control, and wraps the complete primary skill list as static content.

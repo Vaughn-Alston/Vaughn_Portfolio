@@ -37,13 +37,11 @@ Desktop, laptop, and tablet use the split profile/workspace presentation. Phones
 
 ### Adding the résumé
 
-The résumé button currently links to `/resume.pdf`. Add the final document here:
+The résumé button downloads `public/images/Vaughn_Resume.pdf`. Update `site.resume.href` in `app/content/site.ts` if the filename changes.
 
-```text
-public/resume.pdf
-```
+Share the portfolio home page for the portfolio card or `/resume` for the résumé card. Set `SITE_URL` to the public site origin in production so crawlers receive absolute image URLs.
 
-To use a different filename or external URL, update `site.resume.href` in `app/content/site.ts`.
+The portfolio, résumé, LinkedIn, GitHub, and Devpost preview artwork was custom-made in Figma. The original SVG exports are in `public/images`. The portfolio and résumé share cards use JPEG exports in `app/opengraph-image.jpg` and `app/resume/opengraph-image.jpg`. The social and résumé hover previews use their SVG exports.
 
 ## Local-time API setup
 

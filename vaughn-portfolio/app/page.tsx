@@ -5,6 +5,7 @@ import LiveClock from "@/app/components/live-clock";
 import LocalTime from "@/app/components/local-time";
 import PanelHeader from "@/app/components/panel-header";
 import ProjectGrid from "@/app/components/project-grid";
+import SocialLinks from "@/app/components/social-links";
 import SkillsMarquee from "@/app/components/skills-marquee";
 import { site } from "@/app/content/site";
 import { technologies } from "@/app/content/proof";
@@ -43,20 +44,7 @@ export default function Home() {
           <span aria-hidden="true">↗</span>
         </a>
 
-        <nav className="social-links" aria-label="Social links">
-          {site.socials.map((social) => (
-            <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={`${social.label}, opens in a new tab`}>
-              <Image
-                src={social.image || `/icons/${social.label === "GitHub" ? "github-social" : social.label.toLowerCase()}.svg`}
-                width={18}
-                height={18}
-                alt=""
-                aria-hidden="true"
-              />
-              <span>{social.label}</span>
-            </a>
-          ))}
-        </nav>
+        <SocialLinks />
 
         <p className="profile-copyright">Copyright © Vaughn Alston</p>
       </aside>

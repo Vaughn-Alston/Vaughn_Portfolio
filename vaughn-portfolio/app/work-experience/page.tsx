@@ -6,6 +6,7 @@ import LocalTime from "@/app/components/local-time";
 import PanelHeader from "@/app/components/panel-header";
 import { site } from "@/app/content/site";
 import ProjectGrid from "@/app/components/project-grid";
+import SocialLinks from "@/app/components/social-links";
 import { thatBit } from "@/app/Project_Experience/projects";
 
 export default function WorkExperiencePage() {
@@ -44,29 +45,7 @@ export default function WorkExperiencePage() {
           <strong>Vaughnalston383@gmail.com</strong>
           <span aria-hidden="true">↗</span>
         </a>
-        <nav className="social-links" aria-label="Social links">
-          {site.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${social.label}, opens in a new tab`}
-            >
-              <Image
-                src={
-                  social.image ||
-                  `/icons/${social.label === "GitHub" ? "github-social" : social.label.toLowerCase()}.svg`
-                }
-                width={18}
-                height={18}
-                alt=""
-                aria-hidden="true"
-              />
-              <span>{social.label}</span>
-            </a>
-          ))}
-        </nav>
+        <SocialLinks />
         <p className="profile-copyright">Copyright © Vaughn Alston</p>
       </aside>
       <section className="work-panel" aria-label="Work experience">
