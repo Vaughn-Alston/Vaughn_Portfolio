@@ -95,7 +95,6 @@ export function ProjectCard({ project }: { project: Project }) {
                   loop
                   muted
                   playsInline
-                  controls
                   preload="metadata"
                 />
               ) : (
