@@ -21,3 +21,9 @@ Use the backend engineer, senior UI artist, and project founder roles together w
 Keep the sticky navigation backdrop flush with the work panel edges at every breakpoint. Use the shared work-panel padding variable for header bleed. Keep a thin white rule between every project gallery and its title. Black artwork must retain its full canvas and blend into the page without a border, shadow, or raised background. Store per-image presentation intent with the existing media metadata.
 
 Use consistent 16px project link icons and accessible names. External project links open with noopener noreferrer. Preserve the order of technology tags in the canonical project data and derive the marquee from it. Never invent project destinations or silently guess ambiguous technology names; document unresolved placeholders. Verify mobile, tablet, and desktop, and report checks that could not run.
+
+## Preview after each implementation
+
+Include a visible preview in the final handoff. For site changes, run the updated site, check the affected route or interaction in a browser, and attach or link screenshots that show the result. For responsive changes, include mobile, tablet, and desktop previews. For changes that have no visible UI, include a preview of the artifact or relevant verification output.
+
+State the browser and environment used and what the preview verifies. If a preview or check is blocked, explain what prevented it and provide any verification evidence that is available.

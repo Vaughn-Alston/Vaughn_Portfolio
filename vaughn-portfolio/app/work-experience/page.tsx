@@ -17,7 +17,7 @@ export default function WorkExperiencePage() {
         aria-label="Profile and contact information"
       >
         <Link className="wordmark" href="/" aria-label={`${site.name}, home`}>
-          VAUGHN<span>  </span>
+          VAUGHN<span> </span>
         </Link>
         <div className="profile-picture">
           <Image
@@ -60,7 +60,7 @@ export default function WorkExperiencePage() {
               site.socials.find((social) => social.label === "LinkedIn")?.href
             }
           >
-            Let’s work together <span aria-hidden="true">↗</span>
+            Let’s work together <span aria-hidden="true"></span>
           </a>
         </PanelHeader>
 
